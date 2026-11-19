@@ -23,6 +23,11 @@ services:
     image: mariadb:11
     environment:
       MARIADB_ROOT_PASSWORD: s3cr3t
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_DATABASE: ${DB_DATABASE}
+    volumes:
+      - db_data:/var/lib/mysql
 
   adminer:
     image: adminer
@@ -31,3 +36,16 @@ services:
       - 8081:8080
     depends_on:
       - db
+
+  phpmyadmin:
+    image: phpmyadmin
+    restart: always
+    ports:
+      - 8082:80
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
+
+volumes:
+  db_data:
