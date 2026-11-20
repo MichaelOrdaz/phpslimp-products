@@ -10,4 +10,11 @@ COPY --from=composer /usr/bin/composer /usr/bin/composer
 
 RUN cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
 
+ARG UID=1000
+ARG GID=1000
+
+RUN groupadd -g ${GID} appuser && useradd -u ${UID} -g ${GID} -m appuser
+
+USER appuser
+
 WORKDIR /var/www/html
