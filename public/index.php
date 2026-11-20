@@ -6,6 +6,8 @@ use Slim\Factory\AppFactory;
 
 require __DIR__ . '/../vendor/autoload.php';
 
+Dotenv\Dotenv::createImmutable(__DIR__ . '/../')->load();
+
 // Instance App
 $app = AppFactory::create();
 

@@ -6,6 +6,7 @@
         "php-di/php-di": "^7.1",
         "firebase/php-jwt": "^7.2",
         "respect/validation": "^3.1",
-        "zircote/swagger-php": "^7.8"
+        "zircote/swagger-php": "^7.8",
+        "robmorgan/phinx": "^0.16.12"
     }
 }
