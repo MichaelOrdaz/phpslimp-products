@@ -23,5 +23,6 @@ final class MyFirstMigration extends AbstractMigration
         $table->addColumn('user_id', 'integer')
             ->addColumn('created_at', 'datetime')
             ->create();
+
     }
 }

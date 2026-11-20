@@ -1,0 +1,12 @@
+---
+diagram_type: arch
+---
+
+Internet internet
+Server api
+Database "Main database" as db [type: 'postgres']
+
+Group "Production" as production { api db }
+
+Link: internet > api
+Link: api > db
