@@ -19,9 +19,16 @@ final class MyFirstMigration extends AbstractMigration
      */
     public function change(): void
     {
-        $table = $this->table('user_logins');
-        $table->addColumn('user_id', 'integer')
-            ->addColumn('created_at', 'datetime')
+        $table = $this->table('users');
+        $table->addColumn('name', 'string', ['limit' => 100])
+            ->addColumn('paternal_surname', 'string', ['limit' => 100])
+            ->addColumn('maternal_surname', 'string', ['limit' => 100])
+            ->addColumn('email', 'string', ['limit' => 100])
+            ->addColumn('password', 'string', ['limit' => 255])
+            ->addColumn('role', 'enum', ['values' => ['admin', 'operator']])
+            ->addColumn('avatar_url', 'string', ['limit' => 255])
+            ->addTimestampsWithTimezone()
+            ->addIndex(['email'], ['unique' => true])
             ->create();
 
     }
