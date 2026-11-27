@@ -1,23 +1,56 @@
 <?php
-use Psr\Http\Message\ResponseInterface as Response;
-use Psr\Http\Message\ServerRequestInterface as Request;
 
-use Slim\Factory\AppFactory;
+use Monolog\Handler\RotatingFileHandler;
+use Monolog\Logger;
+use Psr\Http\Message\ServerRequestInterface;
 
 require __DIR__ . '/../vendor/autoload.php';
 
 Dotenv\Dotenv::createImmutable(__DIR__ . '/../')->load();
 
-// Instance App
-$app = AppFactory::create();
+$containerBuilder = new DI\ContainerBuilder();
+$containerBuilder->addDefinitions(__DIR__ . '/../app/dependencies.php');
+$containerBuilder->useAttributes(true);
+$container = $containerBuilder->build();
 
+// Instance App
+$app = DI\Bridge\Slim\Bridge::create($container);
+
+
+//MIDDLEWARES
+$logger = new Logger('error');
+$logger->pushHandler(new RotatingFileHandler(__DIR__ . '/../storage/error.log'));
+// Define Custom Error Handler
+$customErrorHandler = function (
+    ServerRequestInterface $request,
+    Throwable $exception,
+    bool $displayErrorDetails,
+    bool $logErrors,
+    bool $logErrorDetails
+) use ($app, $logger) {
+    if ($logger) {
+        $logger->error($exception->getMessage());
+    }
+
+    $payload = ['error' => $exception->getMessage()];
+
+    $response = $app->getResponseFactory()->createResponse();
+    $response->getBody()->write(
+        json_encode($payload, JSON_UNESCAPED_UNICODE)
+    );
+
+    return $response->withHeader('Content-type', 'application/json')->withStatus($exception->getCode());
+};
+
+$app->addRoutingMiddleware();
 // Add error middleware
-$app->addErrorMiddleware(true, true, true);
+$errorMiddleware = $app->addErrorMiddleware(true, true, true, $logger);
+$errorMiddleware->setDefaultErrorHandler($customErrorHandler);
+
+
+$app->add(\App\Middlewares\AuthMiddleware::class);
 
 // Routes
-$app->get('/', function (Request $request, Response $response, $args) {
-    $response->getBody()->write('Slim Framework is running!');
-    return $response;
-});
+(require __DIR__ . '/../routes/index.php')($app);
 
 $app->run();

@@ -2,3 +2,5 @@
 .env*
 *.dbdiagram
 dbml-error.log
+
+storage/*
