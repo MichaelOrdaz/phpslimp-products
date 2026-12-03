@@ -1,0 +1,27 @@
+info:
+  name: users create
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{base_url}}/users"
+  body:
+    type: multipart-form
+    data:
+      - name: name
+        type: text
+        value: Pedrito
+      - name: email
+        type: text
+        value: pedrito@mail.com
+  auth:
+    type: bearer
+    token: hola
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

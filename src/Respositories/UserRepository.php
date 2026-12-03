@@ -2,6 +2,7 @@
 
 namespace App\Respositories;
 
+use App\Dtos\UserData;
 use PDO;
 
 class UserRepository {
@@ -26,4 +27,34 @@ class UserRepository {
         $stmt->execute(['id' => $id]);
         return $stmt->fetch(PDO::FETCH_OBJ) ?: null;
     }
+
+    public function create(UserData $user): int
+    {
+        $stmt = $this->pdo->prepare(
+            "INSERT INTO users (
+                name, 
+                paternal_surname, 
+                maternal_surname, 
+                email,
+                role
+            ) 
+            VALUES (
+                :name,
+                :paternal_surname,
+                :maternal_surname,
+                :email,
+                :role
+            )"
+        );
+        $stmt->execute([
+            'name' => $user->name,
+            'paternal_surname' => $user->paternal_surname,
+            'maternal_surname' => $user->maternal_surname,
+            'email' => $user->email,
+            'role' => $user->role,
+        ]);
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    
 }

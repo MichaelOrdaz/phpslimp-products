@@ -3,6 +3,7 @@
 use Monolog\Handler\RotatingFileHandler;
 use Monolog\Logger;
 use Psr\Http\Message\ServerRequestInterface;
+use Slim\Middleware\MethodOverrideMiddleware;
 
 require __DIR__ . '/../vendor/autoload.php';
 
@@ -42,13 +43,14 @@ $customErrorHandler = function (
     return $response->withHeader('Content-type', 'application/json')->withStatus($exception->getCode());
 };
 
+$app->add(\App\Middlewares\AuthMiddleware::class);
+// $app->addBodyParsingMiddleware();
 $app->addRoutingMiddleware();
+$app->add(new MethodOverrideMiddleware());
 // Add error middleware
 $errorMiddleware = $app->addErrorMiddleware(true, true, true, $logger);
 $errorMiddleware->setDefaultErrorHandler($customErrorHandler);
 
-
-$app->add(\App\Middlewares\AuthMiddleware::class);
 
 // Routes
 (require __DIR__ . '/../routes/index.php')($app);
