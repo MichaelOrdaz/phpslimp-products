@@ -23,9 +23,8 @@ class UserController extends BaseController {
 
     public function create(Request $request, Response $response): Response
     {
-        return $this->json($response, $request->getParsedBody());
         $dto = UserData::fromArray($request->getParsedBody() ?? []);
         $data = $this->userService->create($dto);
-        return $this->json($response, $dto);
+        return $this->json($response, $data);
     }
 }

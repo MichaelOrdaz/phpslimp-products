@@ -50,5 +50,14 @@ services:
     depends_on:
       - db
 
+  mailpit:
+    image: axllent/mailpit
+    restart: unless-stopped
+    ports:
+      - 8025:8025
+    volumes:
+      - mailpit_data:/data
+
 volumes:
   db_data:
+  mailpit_data:

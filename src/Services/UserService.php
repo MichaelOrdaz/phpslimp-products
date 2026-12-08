@@ -26,7 +26,7 @@ class UserService
 
     public function create(UserData $data)
     {
-        $id = $this->users->create($data->name, $data->email);
+        $id = $this->users->create($data);
 
         return $this->get($id);
     }

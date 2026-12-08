@@ -43,8 +43,8 @@ $customErrorHandler = function (
     return $response->withHeader('Content-type', 'application/json')->withStatus($exception->getCode());
 };
 
-$app->add(\App\Middlewares\AuthMiddleware::class);
-// $app->addBodyParsingMiddleware();
+// $app->add(\App\Middlewares\AuthMiddleware::class);
+$app->addBodyParsingMiddleware();
 $app->addRoutingMiddleware();
 $app->add(new MethodOverrideMiddleware());
 // Add error middleware

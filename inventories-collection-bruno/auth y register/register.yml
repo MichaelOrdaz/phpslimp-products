@@ -6,6 +6,14 @@ info:
 http:
   method: POST
   url: "{{base_url}}/api/auth/register"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "ordazz@mail.com",
+        "password": "secret",
+        "password_repeat": "secret"
+      }
   auth: inherit
 
 settings:
